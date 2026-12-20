@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF ARENA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #111;
+            border-bottom: 2px solid #ff6a00;
+        }
+
+        header h2 {
+            color: #ff6a00;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #ff6a00;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 50px 8%;
+            background:
+            linear-gradient(90deg, #090909 10%, transparent),
+            url("hero.png") center/cover no-repeat;
+        }
+
+        .content {
+            max-width: 550px;
+        }
+
+        .content h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .content span {
+            color: #ff6a00;
+        }
+
+        .content p {
+            color: #ccc;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #ff6a00;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #ff6a00;
+        }
+
+        section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        section h2 {
+            color: #ff6a00;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: #888;
+        }
+
+.mode-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.mode-card {
+    background: #171717;
+    border: 1px solid #ff6a00;
+    border-radius: 12px;
+    padding: 30px 20px;
+    width: 280px;
+    transition: 0.3s;
+}
+
+.mode-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #ff6a00;
+}
+
+.mode-card h3 {
+    color: #ff6a00;
+    margin-bottom: 20px;
+}
+
+.mode-card p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🔥 FF ARENA</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#characters">Characters</a>
+<a href="weapons.html" class="btn">
+    🔫 WEAPONS DATABASE
+</a>
+<a href="maps.html" class="btn">
+    🗺️ MAP GUIDE
+</a>
+
+<a href="feedback.html" class="btn">
+    💬 FEEDBACK
+</a>
+<a href="https://www.youtube.com/@NKGAMER_M10"
+   class="btn"
+   target="_blank"
+   rel="noopener noreferrer">
+   ▶ NK GAMER - SUBSCRIBE
+<p class="subscribe-text">Please Subscribe ❤️</p>
+</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <div class="content">
+            <h1>WELCOME TO<br><span>FF ARENA</span></h1>
+
+            <p>
+                Enter the battlefield!
+                Explore the exciting universe
+                of Garena Free Fire.
+            </p>
+
+            <a href="#about" class="btn">
+                EXPLORE NOW
+            </a>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2>ABOUT FREE FIRE</h2>
+        <p>
+            Free Fire is a popular battle royale
+            game developed by Garena.
+            Discover characters, game modes,
+            maps and much more!
+        </p>
+    </section>
+
+    <section id="characters">
+        <h2>CHARACTERS</h2>
+        <p>Discover your favourite Free Fire characters here!</p>
+
+<section id="characters">
+
+    <h2>CHARACTERS</h2>
+
+    <p>
+        Discover your favourite Free Fire
+        characters and their special abilities!
+    </p>
+
+    <a href="abilities.html" class="btn">
+        CHARACTER ABILITIES →
+    </a>
+
+</section>
+
+    </section>
+
+<section id="modes">
+
+    <h2>GAME MODES</h2>
+
+    <p>Choose your battlefield!</p>
+
+    <div class="mode-container">
+
+        <div class="mode-card">
+            <h3>⚔️ BATTLE ROYALE</h3>
+            <p>
+                Explore the battlefield,
+                survive and compete
+                to be the last player standing.
+            </p>
+        </div>
+
+        <div class="mode-card">
+            <h3>🔥 CLASH SQUAD</h3>
+            <p>
+                Team up with your squad
+                and compete in exciting
+                round-based matches.
+            </p>
+        </div>
+
+        <div class="mode-card">
+            <h3>🎯 TRAINING</h3>
+            <p>
+                Practice your skills
+                and improve your
+                gameplay.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="tips">
+
+    <h2>🔥 TIPS & TRICKS</h2>
+
+    <p>Improve your gameplay with these tips!</p>
+
+    <div class="mode-container">
+
+        <div class="mode-card">
+            <h3>🎯 AIMING</h3>
+            <p>
+                Practice your aim regularly
+                and learn to control your
+                shots.
+            </p>
+        </div>
+
+        <div class="mode-card">
+            <h3>🛡️ SURVIVAL</h3>
+            <p>
+                Stay aware of your surroundings
+                and use cover wisely.
+            </p>
+        </div>
+
+        <div class="mode-card">
+            <h3>🤝 TEAMWORK</h3>
+            <p>
+                Communicate with teammates
+                and support your squad.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="quiz">
+
+    <h2>🎮 FREE FIRE QUIZ</h2>
+
+    <p>Test your Free Fire knowledge!</p>
+
+    <div class="quiz-box">
+
+        <h3 id="question">
+            1. Which company publishes Free Fire?
+        </h3>
+
+        <div class="answers">
+
+            <button onclick="checkAnswer(0)">A. Garena</button>
+
+            <button onclick="checkAnswer(1)">B. Rockstar</button>
+
+            <button onclick="checkAnswer(2)">C. Ubisoft</button>
+
+            <button onclick="checkAnswer(3)">D. EA</button>
+
+        </div>
+
+        <p id="result"></p>
+
+        <button id="next" onclick="nextQuestion()">
+            NEXT QUESTION →
+        </button>
+
+        <h3 id="score"></h3>
+
+    </div>
+
+</section>
+
+
+
+
+    <footer>
+        © 2026 FF ARENA | Unofficial Fan Website
+    </footer>
+
+<script>
+
+const questions = [
+    {
+        question: "1. Which company publishes Free Fire?",
+        answers: ["Garena", "Rockstar", "Ubisoft", "EA"],
+        correct: 0
+    },
+    {
+        question: "2. What is Clash Squad?",
+        answers: ["Racing mode", "Team battle mode", "Football mode", "Puzzle mode"],
+        correct: 1
+    },
+    {
+        question: "3. What type of game is Free Fire?",
+        answers: ["Puzzle", "Racing", "Battle Royale", "Simulation"],
+        correct: 2
+    },
+    {
+        question: "4. What is the main goal in Battle Royale?",
+        answers: ["Collect coins", "Survive and win", "Build a city", "Race cars"],
+        correct: 1
+    },
+    {
+        question: "5. What helps a squad succeed?",
+        answers: ["Teamwork", "Ignoring teammates", "Standing still", "Random movement"],
+        correct: 0
+    }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    document.getElementById("question").innerText =
+        questions[current].question;
+
+    const buttons = document.querySelectorAll(".answers button");
+
+    buttons.forEach((button, i) => {
+        button.innerText =
+            String.fromCharCode(65 + i) + ". " +
+            questions[current].answers[i];
+
+        button.disabled = false;
+        button.style.background = "#252525";
+    });
+
+    document.getElementById("result").innerText = "";
+    document.getElementById("next").style.display = "none";
+    document.getElementById("score").innerText = "";
+}
+
+function checkAnswer(choice) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[current].correct;
+    const buttons = document.querySelectorAll(".answers button");
+
+    if (choice === correct) {
+        points++;
+        document.getElementById("result").innerText =
+            "✅ Correct answer!";
+    } else {
+        document.getElementById("result").innerText =
+            "❌ Incorrect! Correct answer: " +
+            questions[current].answers[correct];
+    }
+
+    buttons.forEach(button => button.disabled = true);
+
+    document.getElementById("next").style.display = "inline-block";
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+
+        document.getElementById("question").innerText =
+            "🏆 QUIZ COMPLETED!";
+
+        document.querySelector(".answers").innerHTML = "";
+
+        document.getElementById("result").innerText =
+            "You scored " + points + " out of " +
+            questions.length + "!";
+
+        document.getElementById("next").style.display = "none";
+
+        document.getElementById("score").innerText =
+            points === 5 ? "PERFECT SCORE! 🔥" :
+            points >= 3 ? "GREAT JOB! 🎮" :
+            "KEEP PRACTICING! 💪";
+    }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

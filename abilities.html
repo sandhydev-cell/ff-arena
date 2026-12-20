@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF ARENA | All Character Abilities</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #151515;
+    padding: 20px 7%;
+    border-bottom: 2px solid #ff6a00;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #ff6a00;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+    background: linear-gradient(135deg, #211006, #101010);
+}
+
+.hero h1 {
+    color: #ff6a00;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #bbb;
+}
+
+.search {
+    width: 90%;
+    max-width: 550px;
+    padding: 15px;
+    margin-top: 25px;
+    background: #222;
+    color: white;
+    border: 1px solid #ff6a00;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.filters {
+    margin-top: 22px;
+}
+
+.filters button {
+    padding: 10px 20px;
+    margin: 5px;
+    background: #222;
+    color: white;
+    border: 1px solid #ff6a00;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #ff6a00;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.counter {
+    color: #ff6a00;
+    margin-bottom: 25px;
+}
+
+.character-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.character {
+    background: #171717;
+    padding: 22px;
+    border-left: 4px solid #ff6a00;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.character:hover {
+    background: #222;
+    transform: translateX(5px);
+}
+
+.character h2 {
+    color: #ff791f;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.skill {
+    color: #ffc080;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.type {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #332010;
+    color: #ff9a45;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.character p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: #ff6a00;
+}
+
+footer {
+    background: #151515;
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🔥 FF ARENA</h2>
+    <a href="./ff arena.html">← HOME</a>
+</header>
+
+<div class="hero">
+
+    <h1>CHARACTER ABILITIES</h1>
+
+    <p>Explore the Free Fire MAX character encyclopedia.</p>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔍 Search character or ability..."
+        oninput="showCharacters()">
+
+    <div class="filters">
+        <button class="active" onclick="setFilter('All',this)">ALL</button>
+        <button onclick="setFilter('Active',this)">ACTIVE</button>
+        <button onclick="setFilter('Passive',this)">PASSIVE</button>
+        <button onclick="setFilter('Unknown',this)">CHECK TYPE</button>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h3 class="counter" id="counter"></h3>
+
+    <div class="character-list" id="characterList"></div>
+
+    <div class="no-result" id="noResult">
+        No characters found!
+    </div>
+
+</div>
+
+<footer>
+    FF ARENA | Unofficial Free Fire MAX Fan Website
+</footer>
+
+<script>
+
+const characters = [
+
+["Ray","Bond of Eclipse","Active","Marks opponents and can trigger a skill reset when its conditions are fulfilled."],
+["Morse","Stealth Bytes","Active","Provides concealment and increased movement speed for a limited time."],
+["Nero","Cryo Mind","Active","Creates an area that restricts Gloo Wall placement and affects opponents within it."],
+["Rin","Gale of Kunai","Passive","Automatically generates special effects when its conditions are met."],
+["Oscar","Valiant Dash","Active","Dashes forward and interacts with obstacles and opponents in the path."],
+["Kassie","Electro Therapy","Active","Connects with a teammate to provide healing support."],
+["Kairos","Defense Breaker","Passive","Uses different energy modes to provide defensive and offensive benefits."],
+["Ryden","Spider Trap","Active","Uses a controllable spider to trap and affect an opponent."],
+["Ignis","Flame Mirage","Active","Creates a flame barrier that affects opponents and Gloo Walls."],
+["Suzy","Money Mark","Passive","Marks an opponent and provides an in-game currency reward when the conditions are fulfilled."],
+["Sonia","Nano Lifeshield","Passive","Activates a temporary protective effect under critical conditions."],
+["Orion","Crimson Crush","Active","Provides temporary protection and affects nearby opponents."],
+["Kelly","Deadly Velocity","Passive","Provides a bonus effect after sprinting."],
+["Andrew","Wolf Pack","Passive","Improves armour protection, with additional benefits from nearby teammates."],
+["Hayato","Art of Blades","Passive","Provides a defensive benefit depending on remaining HP."],
+["Laura","Sharp Shooter","Passive","Improves accuracy under specific aiming conditions."],
+["Wukong","Camouflage","Active","Transforms into a bush for temporary camouflage."],
+["Moco","Enigma's Eye","Passive","Marks opponents and helps reveal their positions."],
+["Caroline","Agility","Passive","Provides increased movement speed under specific conditions."],
+["Ford","Iron Will","Passive","Provides protection against damage outside the Safe Zone."],
+["Rafael","Dead Silent","Passive","Provides a special stealth-related effect."],
+["Maxim","Gluttony","Passive","Reduces the time required for certain recovery actions."],
+["Antonio","Gangster's Spirit","Passive","Provides additional protection at the beginning of a round."],
+["Olivia","Healing Touch","Passive","Improves healing support for the character and teammates."],
+["Alok","Drop the Beat","Active","Creates an aura that improves movement speed and restores HP."],
+["Jota","Sustained Raids","Passive","Provides HP recovery benefits under specific conditions."],
+["K","Master of All","Active","Offers two energy modes that support the character and nearby teammates."],
+["Chrono","Time Turner","Active","Creates a protective force field."],
+["Dasha","Partying On","Passive","Provides movement and stability-related benefits."],
+["Skyler","Riptide Rhythm","Active","Releases a sonic wave that affects Gloo Walls and supports HP recovery."],
+["Dimitri","Healing Heartbeat","Active","Creates a healing area for teammates."],
+["Tatsuya","Rebel Rush","Active","Provides a quick forward dash."],
+["Luna","Fight-or-Flight","Passive","Improves performance under specified conditions."],
+["Kenta","Tempest Raid","Active","Creates a moving protective effect."],
+["Lila","Gloo Strike","Passive","Provides effects involving opponents and Gloo Walls."],
+["D-Bee","Bullet Beats","Passive","Provides movement and accuracy-related benefits."],
+["Clu","Tracing Steps","Active","Helps detect the positions of nearby standing opponents."],
+["Shani","Gear Recycle","Passive","Restores armour durability under specific conditions."],
+["Kapella","Healing Song","Passive","Improves healing effects and teammate support."],
+["A124","Thrill of Battle","Active","Uses an energy-based ability that supports HP recovery; check the current in-game description after reworks."],
+["Homer","Senses Shockwave","Active","Sends a drone towards an opponent and creates a slowing effect."],
+["Xayne","Xtreme Encounter","Active","Provides temporary protection and a boosted state."],
+["Maro","Falcon Fervor","Passive","Provides a damage-related bonus under specified conditions."],
+["Shirou","Damage Delivered","Passive","Marks an attacker under specific conditions."],
+["Otho","Memory Mist","Passive","Reveals nearby opponent positions after an elimination."],
+["Luqueta","Hat Trick","Passive","Increases maximum HP after eliminations."],
+["Steffie","Graffiti's Blessing","Active","Creates a special area that supports teammates."],
+["Thiva","Vital Vibes","Passive","Improves teammate revival support."],
+["Nairi","Ice Iron","Passive","Supports Gloo Wall durability and teammate recovery."],
+["Leon","Buzzer Beater","Passive","Restores HP after surviving an encounter."],
+["Misha","Afterburner","Passive","Provides vehicle-related movement and protection benefits."],
+["Santino","Shape Splitter","Active","Creates a movable dummy and allows a position change."],
+["Joseph","Silver Spoon","Passive","Provides protection against certain movement and skill interference effects."],
+["Notora","Racer's Blessing","Passive","Restores HP for squad members while travelling in a vehicle."],
+["Paloma","Shatterburst","Passive","Provides an accuracy-related benefit under specific conditions."],
+["Nikita","Firearms Expert","Passive","Provides reload-related benefits."],
+["Miguel","Crazy Slayer","Passive","Gains EP after an elimination."],
+["Kla","Muay Thai","Passive","Improves the character's unarmed attack ability."],
+["Alvaro","Split Blitz","Passive","Provides a special explosive-related ability."],
+["Wolfrahh","Limelight","Passive","Provides special damage-related benefits as eliminations increase."],
+["Jai","Raging Reload","Passive","Provides an automatic reload benefit under specific conditions."],
+["Koda","Aurora Vision","Active","Improves movement and helps detect opponents behind cover."],
+["Iris","Wall Brawl","Active","Provides a special ability involving Gloo Walls."],
+["J.Biebs","Silent Sentinel","Passive","Uses EP to provide damage protection to the character and nearby teammates. Historical collaboration character."]
+];
+
+let currentFilter = "All";
+
+function showCharacters() {
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const list = document.getElementById("characterList");
+
+    list.innerHTML = "";
+
+    let count = 0;
+
+    characters.forEach(character => {
+
+        const [name, skill, type, description] = character;
+
+        const matchesSearch =
+            name.toLowerCase().includes(search) ||
+            skill.toLowerCase().includes(search) ||
+            description.toLowerCase().includes(search);
+
+        const matchesFilter =
+            currentFilter === "All" ||
+            currentFilter === type;
+
+        if (matchesSearch && matchesFilter) {
+
+            count++;
+
+            const card = document.createElement("div");
+
+            card.className = "character";
+
+            card.innerHTML = `
+                <h2>${name}</h2>
+                <span class="type">${type === "Unknown" ? "TYPE TO VERIFY IN GAME" : type.toUpperCase() + " SKILL"}</span>
+                <div class="skill">${skill}</div>
+                <p>${description}</p>
+            `;
+
+            list.appendChild(card);
+        }
+
+    });
+
+    document.getElementById("counter").innerText =
+        "SHOWING " + count + " OF " + characters.length + " CHARACTERS";
+
+    document.getElementById("noResult").style.display =
+        count === 0 ? "block" : "none";
+}
+
+function setFilter(type, button) {
+
+    currentFilter = type;
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    showCharacters();
+}
+
+showCharacters();
+
+</script>
+
+</body>
+</html>

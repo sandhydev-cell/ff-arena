@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF ARENA | Weapons Database</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #151515;
+    padding: 20px 7%;
+    border-bottom: 2px solid #ff6a00;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #ff6a00;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #281306,
+        #101010
+    );
+}
+
+.hero h1 {
+    color: #ff6a00;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.search {
+    width: 90%;
+    max-width: 550px;
+
+    padding: 15px;
+    margin-top: 25px;
+
+    background: #222;
+    color: white;
+
+    border: 1px solid #ff6a00;
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+.filters {
+    margin-top: 22px;
+}
+
+.filters button {
+    padding: 10px 16px;
+    margin: 5px;
+
+    background: #222;
+    color: white;
+
+    border: 1px solid #ff6a00;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #ff6a00;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.counter {
+    color: #ff6a00;
+    margin-bottom: 25px;
+}
+
+.weapon-list {
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 18px;
+}
+
+.weapon-card {
+    background: #171717;
+
+    padding: 23px;
+
+    border: 1px solid #333;
+    border-left: 4px solid #ff6a00;
+
+    border-radius: 9px;
+
+    transition: 0.3s;
+}
+
+.weapon-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #ff6a00;
+
+    box-shadow: 0 0 15px #ff6a0044;
+}
+
+.weapon-card h2 {
+    color: #ff791f;
+    margin-bottom: 12px;
+}
+
+.weapon-type {
+    display: inline-block;
+
+    background: #332010;
+    color: #ffae69;
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+    border-radius: 5px;
+
+    margin-bottom: 12px;
+}
+
+.weapon-card p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.weapon-card h4 {
+    color: #ff791f;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+
+    padding: 40px;
+
+    color: #ff6a00;
+}
+
+footer {
+    background: #151515;
+    text-align: center;
+
+    padding: 25px;
+
+    color: #888;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>🔥 FF ARENA</h2>
+
+    <a href="./ff arena.html">← HOME</a>
+
+</header>
+
+
+<div class="hero">
+
+    <h1>WEAPONS DATABASE</h1>
+
+    <p>
+        Explore the weapons of Free Fire MAX.
+        Find the right weapon for your gameplay!
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔍 Search weapon..."
+        oninput="showWeapons()"
+    >
+
+    <div class="filters">
+
+        <button class="active"
+        onclick="setFilter('All',this)">
+        ALL
+        </button>
+
+        <button onclick="setFilter('AR',this)">
+        AR
+        </button>
+
+        <button onclick="setFilter('SMG',this)">
+        SMG
+        </button>
+
+        <button onclick="setFilter('Shotgun',this)">
+        SHOTGUN
+        </button>
+
+        <button onclick="setFilter('Sniper',this)">
+        SNIPER
+        </button>
+
+        <button onclick="setFilter('Pistol',this)">
+        PISTOL
+        </button>
+
+        <button onclick="setFilter('LMG',this)">
+        LMG
+        </button>
+
+        <button onclick="setFilter('Melee',this)">
+        MELEE
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <h3 class="counter" id="counter"></h3>
+
+    <div class="weapon-list" id="weaponList"></div>
+
+    <div class="no-result" id="noResult">
+        No weapons found!
+    </div>
+
+</div>
+
+
+<footer>
+
+    FF ARENA | Unofficial Free Fire MAX Fan Website
+
+</footer>
+
+
+<script>
+
+const weapons = [
+
+    // ASSAULT RIFLES
+
+    ["M4A1","AR","Balanced assault rifle","Versatile weapon suitable for different combat situations."],
+
+    ["AK","AR","High-damage assault rifle","Offers strong damage but requires recoil control."],
+
+    ["SCAR","AR","Easy-to-use assault rifle","Suitable for players looking for balanced performance."],
+
+    ["XM8","AR","Optical-scope assault rifle","Useful for accurate medium-range engagements."],
+
+    ["FAMAS","AR","Burst-fire rifle","Fires multiple shots in a burst."],
+
+    ["GROZA","AR","Powerful assault rifle","Popular for its strong combat performance."],
+
+    ["AUG","AR","Scoped assault rifle","Useful for controlled medium-range fights."],
+
+    ["AN94","AR","Assault rifle","Offers a distinctive firing pattern."],
+
+    ["PARAFAL","AR","High-damage rifle","Suitable for players who prefer powerful shots."],
+
+    ["WOODPECKER","AR","Armour-piercing rifle","Known for its armour penetration."],
+
+    ["KINGFISHER","AR","Scoped rifle","Designed for accurate engagements."],
+
+    ["AC80","AR","Double-shot rifle","Fires two shots with a special follow-up damage effect."],
+
+
+    // SMG
+
+    ["MP40","SMG","Fast-firing SMG","Popular for close-range combat."],
+
+    ["UMP","SMG","Armour-piercing SMG","Useful against opponents with armour."],
+
+    ["MP5","SMG","Stable SMG","Suitable for close and medium-range fights."],
+
+    ["P90","SMG","Large-magazine SMG","Useful when sustained firing is needed."],
+
+    ["THOMPSON","SMG","Close-range SMG","Offers rapid firing in close combat."],
+
+    ["VECTOR","SMG","Dual-wield capable SMG","Can be used in Akimbo configuration."],
+
+    ["BIZON","SMG","High-capacity SMG","Offers a large ammunition capacity."],
+
+    ["MAC10","SMG","Compact SMG","Suitable for fast close-range engagements."],
+
+    ["VSS","SMG","Silenced scoped weapon","Offers a quieter firing profile and scope."],
+
+    ["CG15","SMG","Charged weapon","Has a special charging mechanic."],
+
+
+    // SHOTGUNS
+
+    ["M1887","Shotgun","Double-barrel shotgun","Known for strong close-range damage."],
+
+    ["M1014","Shotgun","Semi-automatic shotgun","Useful for close-range encounters."],
+
+    ["MAG-7","Shotgun","Magazine-fed shotgun","Offers multiple shots before reloading."],
+
+    ["SPAS12","Shotgun","Shotgun","Designed for close-range combat."],
+
+    ["M590","Shotgun","Shotgun","A close-range weapon with a distinctive firing style."],
+
+    ["TROGON","Shotgun","Multi-mode weapon","Offers different firing options."],
+
+
+    // SNIPER RIFLES
+
+    ["AWM","Sniper","Bolt-action sniper rifle","Designed for powerful long-range shots."],
+
+    ["KAR98K","Sniper","Bolt-action rifle","Useful for precision shooting."],
+
+    ["M82B","Sniper","Anti-material rifle","Known for its ability to penetrate Gloo Walls and vehicles."],
+
+    ["SVD","Sniper","Semi-automatic marksman rifle","Allows follow-up shots without manually cycling each round."],
+
+    ["SKS","Sniper","Semi-automatic marksman rifle","Useful for repeated precision shots."],
+
+    ["M24","Sniper","Bolt-action sniper rifle","A precision-focused long-range weapon."],
+
+
+    // PISTOLS
+
+    ["G18","Pistol","Semi-automatic pistol","Suitable as a secondary weapon."],
+
+    ["USP","Pistol","Standard pistol","A basic secondary weapon."],
+
+    ["DESERT EAGLE","Pistol","High-damage pistol","Known for powerful individual shots."],
+
+    ["M500","Pistol","Scoped revolver","Offers a built-in scope."],
+
+    ["M1917","Pistol","Dual-wield capable revolver","Can be used in Akimbo configuration."],
+
+    ["MINI UZI","Pistol","Automatic secondary weapon","Offers rapid firing."],
+
+
+    // LMG
+
+    ["M249","LMG","Light machine gun","Useful for sustained firing."],
+
+    ["KORD","LMG","Heavy machine gun","Offers a special firing mode."],
+
+    ["GATLING","LMG","Rotating-barrel weapon","Designed for continuous firing."],
+
+
+    // MELEE
+
+    ["KATANA","Melee","Melee weapon","Used for close-range attacks."],
+
+    ["PAN","Melee","Melee weapon","Can also provide protection from incoming shots."],
+
+    ["MACHETE","Melee","Melee weapon","A close-range weapon."],
+
+    ["BASEBALL BAT","Melee","Melee weapon","Used for close-range attacks."],
+
+    ["SCYTHE","Melee","Melee weapon","A melee combat weapon."],
+
+    ["KNUCKLES","Melee","Melee weapon","Used for unarmed-style close combat."]
+
+];
+
+
+let currentFilter = "All";
+
+
+function showWeapons() {
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const list = document.getElementById("weaponList");
+
+    list.innerHTML = "";
+
+    let count = 0;
+
+    weapons.forEach(weapon => {
+
+        const [name, category, role, description] = weapon;
+
+        const matchesSearch =
+            name.toLowerCase().includes(search) ||
+            category.toLowerCase().includes(search) ||
+            role.toLowerCase().includes(search) ||
+            description.toLowerCase().includes(search);
+
+        const matchesFilter =
+            currentFilter === "All" ||
+            currentFilter === category;
+
+        if (matchesSearch && matchesFilter) {
+
+            count++;
+
+            const card = document.createElement("div");
+
+            card.className = "weapon-card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "🔫 " + name;
+
+            const type = document.createElement("span");
+            type.className = "weapon-type";
+            type.textContent = category;
+
+            const roleHeading = document.createElement("h4");
+            roleHeading.textContent = role;
+
+            const descriptionText = document.createElement("p");
+            descriptionText.textContent = description;
+
+            card.appendChild(heading);
+            card.appendChild(type);
+            card.appendChild(roleHeading);
+            card.appendChild(descriptionText);
+
+            list.appendChild(card);
+
+        }
+
+    });
+
+    document.getElementById("counter").innerText =
+        "SHOWING " + count + " OF " + weapons.length + " WEAPONS";
+
+    document.getElementById("noResult").style.display =
+        count === 0 ? "block" : "none";
+
+}
+
+
+function setFilter(type, button) {
+
+    currentFilter = type;
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    showWeapons();
+
+}
+
+
+showWeapons();
+
+</script>
+
+</body>
+</html>
